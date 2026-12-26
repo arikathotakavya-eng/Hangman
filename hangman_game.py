@@ -1,5 +1,3 @@
-import random
-
 from word_bank import WordBank
 from player import Player
 
@@ -49,17 +47,6 @@ class HangmanGame:
                 shown += "_ "
         return shown.strip()
 
-    def get_hint_letter(self):
-        """Returns a random letter of the secret word that is not guessed yet."""
-        hidden_letters = []
-        for ch in self.__secret_word:
-            if not self.player.has_guessed(ch) and ch not in hidden_letters:
-                hidden_letters.append(ch)
-
-        if len(hidden_letters) == 0:
-            return None
-        return random.choice(hidden_letters)
-
     def attempts_left(self):
         return self.max_attempts - self.wrong_attempts
 
@@ -80,8 +67,12 @@ class HangmanGame:
         return self.__secret_word
 
     def get_category(self):
-        """Returns the category of the secret word (our hint)."""
+        """Returns the category of the secret word."""
         return self.word_bank.current_category
+
+    def get_hint(self):
+        """Returns the hint sentence of the secret word."""
+        return self.word_bank.current_hint
 
     def set_word_bank(self, word_bank):
         """Changes the word bank (used when the level changes)."""
@@ -95,6 +86,7 @@ if __name__ == "__main__":
     while not game.is_over():
         print()
         print("Category:", game.get_category())
+        print("Hint:", game.get_hint())
         print("Word:", game.get_display_word())
         print("Chances left:", game.attempts_left())
         letter = input("Guess a letter: ")

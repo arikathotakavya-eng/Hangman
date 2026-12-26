@@ -16,7 +16,7 @@ class Player:
 
 # This part is only for testing this file
 if __name__ == "__main__":
-    p = Player("Kavya")
+    p = Player("Ravi")
     print("Name:", p.name)
 
     p.add_guess("a")
